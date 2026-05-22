@@ -23,13 +23,13 @@ export function HeroSection() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: `radial-gradient(circle, #9dc4d8 1.5px, transparent 1.5px)`,
+          backgroundImage: `radial-gradient(circle, #9dc4d8 1.2px, transparent 1.2px)`,
           backgroundSize: "24px 24px",
-          opacity: 0.4,
+          opacity: 0.28,
         }}
       />
 
-      {/* SVG background — clean architectural shapes */}
+      {/* SVG background — refined arcs replacing hard diagonal polygons */}
       <svg
         className="absolute inset-0 z-0 h-full w-full"
         viewBox="0 0 1440 900"
@@ -37,208 +37,213 @@ export function HeroSection() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Gradient for the main diagonal band */}
-          <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          {/* Ambient glow for the image area */}
+          <radialGradient id="glowPrimary" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.13" />
-            <stop offset="50%" stopColor="#2FA8D5" stopOpacity="0.07" />
-            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.04" />
-          </linearGradient>
-
-          {/* Gradient for second thinner band */}
-          <linearGradient id="bandGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.07" />
-            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.02" />
-          </linearGradient>
-
-          {/* Left side white fade to protect text */}
-          <linearGradient id="leftWhiteFade" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="white" stopOpacity="1" />
-            <stop offset="70%" stopColor="white" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Radial glow for accent circle */}
-          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.18" />
             <stop offset="100%" stopColor="#2FA8D5" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id="glowSecondary" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#0B4F8A" stopOpacity="0.07" />
+            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Arc fills — fade in from left */}
+          <linearGradient id="arcFill1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0" />
+            <stop offset="40%" stopColor="#2FA8D5" stopOpacity="0.10" />
+            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="arcFill2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0" />
+            <stop offset="50%" stopColor="#2FA8D5" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.03" />
+          </linearGradient>
+
+          {/* Left white fade — protects text area */}
+          <linearGradient id="leftFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="60%" stopColor="white" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
         </defs>
 
-        {/* ── MAIN DIAGONAL BAND ── */}
-        {/* Wide soft fill — sweeps bottom-left to top-right cleanly */}
-        <polygon
-          points="420,900  1600,0  1600,280  420,900"
-          fill="url(#bandGrad)"
+        {/* ── AMBIENT GLOW — behind image card ── */}
+        <ellipse
+          cx="1120"
+          cy="420"
+          rx="400"
+          ry="340"
+          fill="url(#glowPrimary)"
         />
-        {/* Slightly offset second layer for depth */}
-        <polygon
-          points="560,900  1600,100  1600,420  560,900"
-          fill="url(#bandGrad2)"
-        />
-
-        {/* ── CRISP EDGE LINES on the band ── */}
-        {/* Top edge of main band */}
-        <line
-          x1="420"
-          y1="900"
-          x2="1600"
-          y2="0"
-          stroke="rgba(47,168,213,0.30)"
-          strokeWidth="1"
-        />
-        {/* Bottom edge of main band */}
-        <line
-          x1="560"
-          y1="900"
-          x2="1600"
-          y2="100"
-          stroke="rgba(11,79,138,0.10)"
-          strokeWidth="1"
-        />
-        {/* Inner accent line — parallel, slightly inside */}
-        <line
-          x1="480"
-          y1="900"
-          x2="1600"
-          y2="40"
-          stroke="rgba(47,168,213,0.15)"
-          strokeWidth="0.75"
+        <ellipse
+          cx="1240"
+          cy="280"
+          rx="260"
+          ry="200"
+          fill="url(#glowSecondary)"
         />
 
-        {/* ── SECOND SMALLER BAND — lower, subtler ── */}
-        <polygon
-          points="0,780  800,900  1600,520  1600,620  800,900  0,860"
-          fill="rgba(47,168,213,0.045)"
+        {/* ── PRIMARY ARC — gentle Bézier sweep, replaces hard diagonal polygon ── */}
+        <path
+          d="M 580,0 Q 1000,320 1440,260 L 1440,0 Z"
+          fill="url(#arcFill1)"
         />
-        <line
-          x1="0"
-          y1="780"
-          x2="1600"
-          y2="520"
+        {/* Secondary layer for depth */}
+        <path
+          d="M 680,0 Q 1060,380 1440,360 L 1440,0 Z"
+          fill="url(#arcFill2)"
+        />
+
+        {/* ── ARC EDGE STROKES — single hairline per arc ── */}
+        <path
+          d="M 580,0 Q 1000,320 1440,260"
+          fill="none"
+          stroke="rgba(47,168,213,0.22)"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M 680,0 Q 1060,380 1440,360"
+          fill="none"
+          stroke="rgba(47,168,213,0.10)"
+          strokeWidth="0.6"
+        />
+
+        {/* ── LOWER ARC — subtle bottom curve ── */}
+        <path
+          d="M 0,820 Q 480,760 900,820 Q 1180,860 1440,780 L 1440,900 L 0,900 Z"
+          fill="rgba(47,168,213,0.032)"
+        />
+        <path
+          d="M 0,820 Q 480,760 900,820 Q 1180,860 1440,780"
+          fill="none"
           stroke="rgba(47,168,213,0.12)"
-          strokeWidth="0.75"
+          strokeWidth="0.6"
         />
 
-        {/* ── GEOMETRIC ACCENTS ── */}
-        {/* Large concentric rings — top right corner */}
+        {/* ── CONCENTRIC RINGS — top right, frame image area ── */}
         <circle
-          cx="1380"
-          cy="60"
-          r="260"
+          cx="1370"
+          cy="72"
+          r="300"
           fill="none"
-          stroke="rgba(11,79,138,0.055)"
-          strokeWidth="1"
-        />
-        <circle
-          cx="1380"
-          cy="60"
-          r="180"
-          fill="none"
-          stroke="rgba(47,168,213,0.07)"
-          strokeWidth="1"
+          stroke="rgba(11,79,138,0.045)"
+          strokeWidth="0.8"
         />
         <circle
-          cx="1380"
-          cy="60"
-          r="100"
+          cx="1370"
+          cy="72"
+          r="200"
           fill="none"
-          stroke="rgba(47,168,213,0.09)"
-          strokeWidth="1"
+          stroke="rgba(47,168,213,0.065)"
+          strokeWidth="0.8"
+        />
+        <circle
+          cx="1370"
+          cy="72"
+          r="110"
+          fill="none"
+          stroke="rgba(47,168,213,0.085)"
+          strokeWidth="0.8"
+        />
+        <circle
+          cx="1370"
+          cy="72"
+          r="40"
+          fill="none"
+          stroke="rgba(47,168,213,0.10)"
+          strokeWidth="0.8"
         />
 
-        {/* Glow blob behind the image area */}
-        <ellipse cx="1150" cy="450" rx="320" ry="280" fill="url(#glowGrad)" />
+        {/* ── ACCENT DOTS — sparse, on or near the arc ── */}
+        <circle cx="1140" cy="195" r="4" fill="rgba(47,168,213,0.30)" />
+        <circle cx="1320" cy="128" r="2.5" fill="rgba(11,79,138,0.20)" />
+        <circle cx="960" cy="352" r="3" fill="rgba(47,168,213,0.22)" />
+        <circle cx="1400" cy="360" r="2" fill="rgba(47,168,213,0.18)" />
+        <circle cx="830" cy="695" r="2.5" fill="rgba(47,168,213,0.16)" />
+        <circle cx="1250" cy="540" r="1.8" fill="rgba(11,79,138,0.14)" />
 
-        {/* Small precise dots — on the band */}
-        <circle cx="1180" cy="210" r="4.5" fill="rgba(47,168,213,0.35)" />
-        <circle cx="1340" cy="140" r="3" fill="rgba(11,79,138,0.20)" />
-        <circle cx="980" cy="380" r="3.5" fill="rgba(47,168,213,0.25)" />
-        <circle cx="1420" cy="380" r="2.5" fill="rgba(47,168,213,0.20)" />
-        <circle cx="850" cy="700" r="3" fill="rgba(47,168,213,0.18)" />
-        <circle cx="1260" cy="560" r="2" fill="rgba(11,79,138,0.15)" />
-
-        {/* Small rotated squares — precise, architectural */}
+        {/* ── ROTATED SQUARES — architectural micro-accents ── */}
         <rect
-          x="1100"
-          y="160"
+          x="1088"
+          y="158"
+          width="8"
+          height="8"
+          rx="1.5"
+          fill="none"
+          stroke="rgba(47,168,213,0.28)"
+          strokeWidth="1.2"
+          transform="rotate(35 1092 162)"
+        />
+        <rect
+          x="1295"
+          y="296"
+          width="6"
+          height="6"
+          rx="1"
+          fill="none"
+          stroke="rgba(11,79,138,0.18)"
+          strokeWidth="1.2"
+          transform="rotate(20 1298 299)"
+        />
+        <rect
+          x="862"
+          y="598"
           width="9"
           height="9"
           rx="1.5"
           fill="none"
-          stroke="rgba(47,168,213,0.30)"
-          strokeWidth="1.5"
-          transform="rotate(35 1104 164)"
+          stroke="rgba(47,168,213,0.20)"
+          strokeWidth="1.2"
+          transform="rotate(45 866 602)"
         />
         <rect
-          x="1300"
-          y="300"
+          x="1450"
+          y="475"
           width="7"
           height="7"
           rx="1"
           fill="none"
-          stroke="rgba(11,79,138,0.20)"
-          strokeWidth="1.5"
-          transform="rotate(20 1303 303)"
-        />
-        <rect
-          x="870"
-          y="600"
-          width="10"
-          height="10"
-          rx="1.5"
-          fill="none"
-          stroke="rgba(47,168,213,0.22)"
-          strokeWidth="1.5"
-          transform="rotate(45 875 605)"
-        />
-        <rect
-          x="1460"
-          y="480"
-          width="8"
-          height="8"
-          rx="1"
-          fill="none"
-          stroke="rgba(11,79,138,0.15)"
-          strokeWidth="1.5"
-          transform="rotate(30 1464 484)"
+          stroke="rgba(11,79,138,0.13)"
+          strokeWidth="1.2"
+          transform="rotate(30 1453 478)"
         />
 
-        {/* Horizontal tick marks — subtle grid reference lines */}
+        {/* ── TICK MARKS — subtle grid reference lines ── */}
         <line
-          x1="1080"
-          y1="88"
-          x2="1110"
-          y2="88"
-          stroke="rgba(47,168,213,0.22)"
-          strokeWidth="1"
+          x1="1072"
+          y1="86"
+          x2="1100"
+          y2="86"
+          stroke="rgba(47,168,213,0.20)"
+          strokeWidth="0.8"
         />
         <line
-          x1="1080"
-          y1="96"
-          x2="1095"
-          y2="96"
-          stroke="rgba(47,168,213,0.14)"
-          strokeWidth="1"
+          x1="1072"
+          y1="94"
+          x2="1086"
+          y2="94"
+          stroke="rgba(47,168,213,0.12)"
+          strokeWidth="0.8"
         />
         <line
-          x1="780"
-          y1="650"
-          x2="810"
-          y2="650"
-          stroke="rgba(47,168,213,0.18)"
-          strokeWidth="1"
+          x1="772"
+          y1="648"
+          x2="800"
+          y2="648"
+          stroke="rgba(47,168,213,0.16)"
+          strokeWidth="0.8"
         />
         <line
-          x1="780"
-          y1="658"
-          x2="798"
-          y2="658"
-          stroke="rgba(47,168,213,0.11)"
-          strokeWidth="1"
+          x1="772"
+          y1="656"
+          x2="790"
+          y2="656"
+          stroke="rgba(47,168,213,0.10)"
+          strokeWidth="0.8"
         />
 
-        {/* Left white fade — keeps text area completely clean */}
-        <rect x="0" y="0" width="700" height="900" fill="url(#leftWhiteFade)" />
+        {/* ── LEFT WHITE FADE — keeps text area completely clean ── */}
+        <rect x="0" y="0" width="700" height="900" fill="url(#leftFade)" />
       </svg>
 
       <div className="container-shell relative z-10 grid min-h-[calc(100vh-5rem)] items-center gap-10 py-12 lg:grid-cols-[1.02fr_0.98fr] lg:py-14">
