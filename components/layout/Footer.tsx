@@ -28,20 +28,6 @@ export function Footer() {
                 Nepal&apos;s trusted partner in ophthalmic equipment.
               </p>
             </div>
-            <div className="flex gap-3">
-              {["Fb", "Li", "Ig"].map((label) => (
-                <a
-                  key={label}
-                  href="#"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:bg-white/10 hover:text-white"
-                  aria-label="Social link"
-                >
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em]">
-                    {label}
-                  </span>
-                </a>
-              ))}
-            </div>
           </div>
 
           <div className="space-y-4">
@@ -81,7 +67,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-white/75">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                Kathmandu, Bagmati Province, Nepal
+                Balkot, Bhaktapur, Bagmati Province
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0" />

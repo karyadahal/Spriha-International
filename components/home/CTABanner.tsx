@@ -17,7 +17,7 @@ export function CTABanner() {
           <div className="mt-8 lg:mt-0">
             <Button
               href="/contact"
-              className="border-white/20 bg-white text-(--color-primary) hover:bg-(--color-accent-light)"
+              className="border-white/25 bg-white text-(--color-primary) hover:border-white/40 hover:bg-[rgba(232,245,251,0.96)] hover:text-(--color-primary)"
             >
               Get in Touch
             </Button>
