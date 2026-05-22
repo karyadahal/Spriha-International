@@ -4,9 +4,11 @@ export function CTABanner() {
   return (
     <section className="py-20 sm:py-24">
       <div className="container-shell">
-        <div className="overflow-hidden rounded-[36px] bg-[var(--color-primary)] px-8 py-12 text-white shadow-[0_30px_80px_-40px_rgba(11,79,138,0.8)] sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="overflow-hidden rounded-[36px] bg-(--color-primary) px-8 py-12 text-white shadow-[0_30px_80px_-40px_rgba(11,79,138,0.8)] sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-2xl space-y-4">
-            <h2 className="text-white">Ready to Upgrade Your Eye Care Facility?</h2>
+            <h2 className="text-white">
+              Ready to Upgrade Your Eye Care Facility?
+            </h2>
             <p className="text-white/80">
               Contact our team today for product demos, pricing, and
               consultation.
@@ -15,7 +17,7 @@ export function CTABanner() {
           <div className="mt-8 lg:mt-0">
             <Button
               href="/contact"
-              className="border-white/20 bg-white text-[var(--color-primary)] hover:bg-[var(--color-accent-light)]"
+              className="border-white/20 bg-white text-(--color-primary) hover:bg-(--color-accent-light)"
             >
               Get in Touch
             </Button>
