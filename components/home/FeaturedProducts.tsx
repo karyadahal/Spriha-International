@@ -11,10 +11,9 @@ export function FeaturedProducts() {
           <div className="max-w-2xl space-y-4">
             <SectionLabel>Featured Products</SectionLabel>
             <h2>Trusted by Eye Care Professionals</h2>
-            <p className="text-[var(--color-text-muted)]">
-              A curated selection from our diagnostic, surgical, and
-              therapeutic portfolio to help you explore the breadth of our
-              offering.
+            <p className="text-(--color-text-muted)">
+              A curated selection from our diagnostic, surgical, and therapeutic
+              portfolio to help you explore the breadth of our offering.
             </p>
           </div>
         </div>
