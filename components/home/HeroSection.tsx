@@ -25,126 +25,220 @@ export function HeroSection() {
         style={{
           backgroundImage: `radial-gradient(circle, #9dc4d8 1.5px, transparent 1.5px)`,
           backgroundSize: "24px 24px",
-          opacity: 0.45,
+          opacity: 0.4,
         }}
       />
 
-      {/* Flowing wave ribbons — the main background element */}
+      {/* SVG background — clean architectural shapes */}
       <svg
         className="absolute inset-0 z-0 h-full w-full"
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Ribbon 1 — widest, lightest */}
-        <path
-          d="M -100 600 Q 200 200 500 450 Q 800 700 1100 300 Q 1300 150 1600 400"
-          fill="none"
-          stroke="rgba(47,168,213,0.13)"
-          strokeWidth="120"
-          strokeLinecap="round"
+        <defs>
+          {/* Gradient for the main diagonal band */}
+          <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.13" />
+            <stop offset="50%" stopColor="#2FA8D5" stopOpacity="0.07" />
+            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.04" />
+          </linearGradient>
+
+          {/* Gradient for second thinner band */}
+          <linearGradient id="bandGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.07" />
+            <stop offset="100%" stopColor="#0B4F8A" stopOpacity="0.02" />
+          </linearGradient>
+
+          {/* Left side white fade to protect text */}
+          <linearGradient id="leftWhiteFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="70%" stopColor="white" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+
+          {/* Radial glow for accent circle */}
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#2FA8D5" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#2FA8D5" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* ── MAIN DIAGONAL BAND ── */}
+        {/* Wide soft fill — sweeps bottom-left to top-right cleanly */}
+        <polygon
+          points="420,900  1600,0  1600,280  420,900"
+          fill="url(#bandGrad)"
         />
-        {/* Ribbon 2 — medium */}
-        <path
-          d="M -100 650 Q 250 280 520 500 Q 820 720 1120 320 Q 1320 170 1600 450"
-          fill="none"
-          stroke="rgba(11,79,138,0.055)"
-          strokeWidth="60"
-          strokeLinecap="round"
-        />
-        {/* Ribbon 3 — thin accent line */}
-        <path
-          d="M -100 640 Q 260 260 530 490 Q 830 710 1130 310 Q 1330 160 1600 440"
-          fill="none"
-          stroke="rgba(47,168,213,0.25)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        {/* Ribbon 4 — second wave, lower */}
-        <path
-          d="M -100 820 Q 300 500 650 680 Q 950 860 1200 600 Q 1380 450 1600 650"
-          fill="none"
-          stroke="rgba(47,168,213,0.08)"
-          strokeWidth="90"
-          strokeLinecap="round"
-        />
-        {/* Ribbon 5 — thin accent on second wave */}
-        <path
-          d="M -100 818 Q 300 498 650 678 Q 950 858 1200 598 Q 1380 448 1600 648"
-          fill="none"
-          stroke="rgba(11,79,138,0.12)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
+        {/* Slightly offset second layer for depth */}
+        <polygon
+          points="560,900  1600,100  1600,420  560,900"
+          fill="url(#bandGrad2)"
         />
 
-        {/* Large faint circle — top right */}
+        {/* ── CRISP EDGE LINES on the band ── */}
+        {/* Top edge of main band */}
+        <line
+          x1="420"
+          y1="900"
+          x2="1600"
+          y2="0"
+          stroke="rgba(47,168,213,0.30)"
+          strokeWidth="1"
+        />
+        {/* Bottom edge of main band */}
+        <line
+          x1="560"
+          y1="900"
+          x2="1600"
+          y2="100"
+          stroke="rgba(11,79,138,0.10)"
+          strokeWidth="1"
+        />
+        {/* Inner accent line — parallel, slightly inside */}
+        <line
+          x1="480"
+          y1="900"
+          x2="1600"
+          y2="40"
+          stroke="rgba(47,168,213,0.15)"
+          strokeWidth="0.75"
+        />
+
+        {/* ── SECOND SMALLER BAND — lower, subtler ── */}
+        <polygon
+          points="0,780  800,900  1600,520  1600,620  800,900  0,860"
+          fill="rgba(47,168,213,0.045)"
+        />
+        <line
+          x1="0"
+          y1="780"
+          x2="1600"
+          y2="520"
+          stroke="rgba(47,168,213,0.12)"
+          strokeWidth="0.75"
+        />
+
+        {/* ── GEOMETRIC ACCENTS ── */}
+        {/* Large concentric rings — top right corner */}
         <circle
-          cx="1320"
-          cy="80"
-          r="280"
+          cx="1380"
+          cy="60"
+          r="260"
           fill="none"
-          stroke="rgba(47,168,213,0.07)"
-          strokeWidth="1.5"
+          stroke="rgba(11,79,138,0.055)"
+          strokeWidth="1"
         />
         <circle
-          cx="1320"
-          cy="80"
-          r="200"
+          cx="1380"
+          cy="60"
+          r="180"
           fill="none"
-          stroke="rgba(47,168,213,0.05)"
+          stroke="rgba(47,168,213,0.07)"
+          strokeWidth="1"
+        />
+        <circle
+          cx="1380"
+          cy="60"
+          r="100"
+          fill="none"
+          stroke="rgba(47,168,213,0.09)"
           strokeWidth="1"
         />
 
-        {/* Small accent circles */}
-        <circle cx="1180" cy="220" r="6" fill="rgba(47,168,213,0.25)" />
-        <circle cx="980" cy="140" r="4" fill="rgba(11,79,138,0.15)" />
-        <circle cx="1380" cy="320" r="3" fill="rgba(47,168,213,0.20)" />
-        <circle cx="820" cy="680" r="5" fill="rgba(47,168,213,0.18)" />
-        <circle cx="1050" cy="750" r="3" fill="rgba(11,79,138,0.12)" />
+        {/* Glow blob behind the image area */}
+        <ellipse cx="1150" cy="450" rx="320" ry="280" fill="url(#glowGrad)" />
 
-        {/* Small rotated squares */}
+        {/* Small precise dots — on the band */}
+        <circle cx="1180" cy="210" r="4.5" fill="rgba(47,168,213,0.35)" />
+        <circle cx="1340" cy="140" r="3" fill="rgba(11,79,138,0.20)" />
+        <circle cx="980" cy="380" r="3.5" fill="rgba(47,168,213,0.25)" />
+        <circle cx="1420" cy="380" r="2.5" fill="rgba(47,168,213,0.20)" />
+        <circle cx="850" cy="700" r="3" fill="rgba(47,168,213,0.18)" />
+        <circle cx="1260" cy="560" r="2" fill="rgba(11,79,138,0.15)" />
+
+        {/* Small rotated squares — precise, architectural */}
         <rect
-          x="1240"
-          y="380"
-          width="10"
-          height="10"
-          rx="2"
+          x="1100"
+          y="160"
+          width="9"
+          height="9"
+          rx="1.5"
           fill="none"
-          stroke="rgba(11,79,138,0.15)"
+          stroke="rgba(47,168,213,0.30)"
           strokeWidth="1.5"
-          transform="rotate(35 1245 385)"
+          transform="rotate(35 1104 164)"
         />
         <rect
-          x="900"
-          y="200"
+          x="1300"
+          y="300"
+          width="7"
+          height="7"
+          rx="1"
+          fill="none"
+          stroke="rgba(11,79,138,0.20)"
+          strokeWidth="1.5"
+          transform="rotate(20 1303 303)"
+        />
+        <rect
+          x="870"
+          y="600"
+          width="10"
+          height="10"
+          rx="1.5"
+          fill="none"
+          stroke="rgba(47,168,213,0.22)"
+          strokeWidth="1.5"
+          transform="rotate(45 875 605)"
+        />
+        <rect
+          x="1460"
+          y="480"
           width="8"
           height="8"
           rx="1"
           fill="none"
-          stroke="rgba(47,168,213,0.20)"
+          stroke="rgba(11,79,138,0.15)"
           strokeWidth="1.5"
-          transform="rotate(20 904 204)"
-        />
-        <rect
-          x="1100"
-          y="600"
-          width="12"
-          height="12"
-          rx="2"
-          fill="none"
-          stroke="rgba(11,79,138,0.12)"
-          strokeWidth="1.5"
-          transform="rotate(45 1106 606)"
+          transform="rotate(30 1464 484)"
         />
 
-        {/* Corner fade — top left white fade so text stays clean */}
-        <defs>
-          <radialGradient id="leftFade" cx="0%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="white" stopOpacity="1" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect x="0" y="0" width="620" height="900" fill="url(#leftFade)" />
+        {/* Horizontal tick marks — subtle grid reference lines */}
+        <line
+          x1="1080"
+          y1="88"
+          x2="1110"
+          y2="88"
+          stroke="rgba(47,168,213,0.22)"
+          strokeWidth="1"
+        />
+        <line
+          x1="1080"
+          y1="96"
+          x2="1095"
+          y2="96"
+          stroke="rgba(47,168,213,0.14)"
+          strokeWidth="1"
+        />
+        <line
+          x1="780"
+          y1="650"
+          x2="810"
+          y2="650"
+          stroke="rgba(47,168,213,0.18)"
+          strokeWidth="1"
+        />
+        <line
+          x1="780"
+          y1="658"
+          x2="798"
+          y2="658"
+          stroke="rgba(47,168,213,0.11)"
+          strokeWidth="1"
+        />
+
+        {/* Left white fade — keeps text area completely clean */}
+        <rect x="0" y="0" width="700" height="900" fill="url(#leftWhiteFade)" />
       </svg>
 
       <div className="container-shell relative z-10 grid min-h-[calc(100vh-5rem)] items-center gap-10 py-12 lg:grid-cols-[1.02fr_0.98fr] lg:py-14">
