@@ -16,7 +16,7 @@ const categories = [
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-primary)] text-white">
+    <footer className="bg-(--color-primary) text-white">
       <div className="container-shell py-16">
         <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-5">
@@ -49,7 +49,10 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-white/75">
               {quickLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="transition hover:text-white">
+                  <Link
+                    href={item.href}
+                    className="transition hover:text-white"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -62,7 +65,10 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-white/75">
               {categories.map((category) => (
                 <li key={category}>
-                  <Link href="/products" className="transition hover:text-white">
+                  <Link
+                    href="/products"
+                    className="transition hover:text-white"
+                  >
                     {category}
                   </Link>
                 </li>

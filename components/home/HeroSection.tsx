@@ -68,11 +68,10 @@ export function HeroSection() {
           <div className="relative overflow-hidden rounded-[36px] border border-white/80 bg-white p-4 shadow-[0_30px_80px_-40px_rgba(11,79,138,0.4)]">
             <div className="absolute inset-x-8 top-0 h-24 rounded-b-full bg-[var(--color-accent-light)]" />
             <Image
-              src="https://placehold.co/700x500?text=Eye+Care+Equipment"
+              src="/hero-section-img.png"
               alt="Eye care equipment"
-              width={700}
-              height={500}
-              unoptimized
+              width={1200}
+              height={900}
               className="relative z-10 w-full rounded-[28px] border border-[var(--color-border)] object-cover"
             />
           </div>
