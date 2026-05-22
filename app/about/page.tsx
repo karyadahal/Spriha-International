@@ -35,12 +35,15 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-[var(--color-border)] bg-[radial-gradient(circle_at_top,rgba(47,168,213,0.12),transparent_42%),white] py-20 sm:py-24">
+      <section className="border-b border-(--color-border) bg-[radial-gradient(circle_at_top,rgba(47,168,213,0.12),transparent_42%),white] py-20 sm:py-24">
         <div className="container-shell">
           <div className="max-w-3xl space-y-6">
             <SectionLabel>About Us</SectionLabel>
-            <h1>About Spriha International</h1>
-            <p className="max-w-2xl text-lg text-[var(--color-text-muted)]">
+            <h1>
+              About <span className="text-(--color-primary)">Spriha </span>
+              International
+            </h1>
+            <p className="max-w-2xl text-lg text-(--color-text-muted)">
               We help hospitals, clinics, and eye care professionals across
               Nepal access dependable ophthalmic equipment with the guidance,
               product understanding, and practical support needed to choose the
@@ -54,7 +57,7 @@ export default function AboutPage() {
         <div className="container-shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="relative">
             <div className="absolute -left-4 -top-4 h-24 w-24 rounded-full bg-[rgba(47,168,213,0.12)] blur-2xl" />
-            <div className="relative overflow-hidden rounded-[34px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[0_24px_70px_-46px_rgba(11,79,138,0.28)] sm:p-4">
+            <div className="relative overflow-hidden rounded-[34px] border border-(--color-border) bg-(--color-surface) p-3 shadow-[0_24px_70px_-46px_rgba(11,79,138,0.28)] sm:p-4">
               <Image
                 src={aboutImage}
                 alt="Spriha International team and ophthalmic equipment"
@@ -66,8 +69,10 @@ export default function AboutPage() {
 
           <div className="space-y-6">
             <SectionLabel>Our Story</SectionLabel>
-            <h2 className="max-w-2xl">Built to strengthen eye care delivery across Nepal</h2>
-            <div className="space-y-5 text-[1.02rem] text-[var(--color-text-muted)]">
+            <h2 className="max-w-2xl">
+              Built to strengthen eye care delivery across Nepal
+            </h2>
+            <div className="space-y-5 text-[1.02rem] text-(--color-text-muted)">
               <p>
                 Spriha International was established to close a practical gap in
                 the healthcare system: many eye care providers needed better
@@ -105,7 +110,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--color-surface)] py-20 sm:py-24">
+      <section className="bg-(--color-surface) py-20 sm:py-24">
         <div className="container-shell">
           <div className="max-w-3xl space-y-4">
             <SectionLabel>Mission & Vision</SectionLabel>
@@ -113,21 +118,21 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <article className="rounded-[30px] border border-[var(--color-border)] bg-white p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-primary)]">
+            <article className="rounded-[30px] border border-(--color-border) bg-white p-8 shadow-sm">
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-(--color-primary)">
                 Mission
               </p>
-              <p className="mt-4 text-lg text-[var(--color-text-muted)]">
+              <p className="mt-4 text-lg text-(--color-text-muted)">
                 To be a trusted ophthalmic equipment partner for healthcare
                 providers in Nepal by combining product quality, honest
                 recommendations, and dependable after-sales support.
               </p>
             </article>
-            <article className="rounded-[30px] border border-[var(--color-border)] bg-white p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-primary)]">
+            <article className="rounded-[30px] border border-(--color-border) bg-white p-8 shadow-sm">
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-(--color-primary)">
                 Vision
               </p>
-              <p className="mt-4 text-lg text-[var(--color-text-muted)]">
+              <p className="mt-4 text-lg text-(--color-text-muted)">
                 A stronger eye care ecosystem in Nepal where providers in both
                 major cities and growing regional centers can access the
                 equipment they need with confidence.
@@ -139,12 +144,12 @@ export default function AboutPage() {
 
       <section className="py-20 sm:py-24">
         <div className="container-shell">
-          <div className="overflow-hidden rounded-[34px] bg-[var(--color-primary)] px-6 py-8 text-white shadow-[0_26px_70px_-42px_rgba(11,79,138,0.5)] sm:px-8 lg:px-10">
+          <div className="overflow-hidden rounded-[34px] bg-(--color-primary) px-6 py-8 text-white shadow-[0_26px_70px_-42px_rgba(11,79,138,0.5)] sm:px-8 lg:px-10">
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-[24px] border border-white/12 bg-white/8 px-5 py-5 backdrop-blur"
+                  className="rounded-3xl border border-white/12 bg-white/8 px-5 py-5 backdrop-blur"
                 >
                   <p className="font-display text-4xl leading-none text-white">
                     {stat.value}
@@ -170,13 +175,13 @@ export default function AboutPage() {
             {values.map(({ title, description, Icon }) => (
               <article
                 key={title}
-                className="rounded-[30px] border border-[var(--color-border)] bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="rounded-[30px] border border-(--color-border) bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-accent-light)] text-[var(--color-primary)]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-(--color-accent-light) text-(--color-primary)">
                   <Icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-6">{title}</h3>
-                <p className="mt-3 text-[0.98rem] text-[var(--color-text-muted)]">
+                <p className="mt-3 text-[0.98rem] text-(--color-text-muted)">
                   {description}
                 </p>
               </article>
