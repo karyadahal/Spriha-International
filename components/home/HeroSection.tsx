@@ -1,6 +1,4 @@
-import Image from "next/image";
 import { Button } from "../ui/Button";
-import heroSectionImage from "../../public/hero-section-image.png";
 
 const stats = [
   { value: "50+", label: "Products", sub: "Curated for modern eye care" },
@@ -246,22 +244,21 @@ export function HeroSection() {
         <rect x="0" y="0" width="700" height="900" fill="url(#leftFade)" />
       </svg>
 
-      <div className="container-shell relative z-10 grid min-h-[calc(100vh-5rem)] items-center gap-10 py-12 lg:grid-cols-[1.02fr_0.98fr] lg:py-14">
-        {/* LEFT */}
-        <div className="space-y-6">
+      <div className="container-shell relative z-10 flex min-h-[calc(100vh-5rem)] items-center justify-center py-12 lg:py-14">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center space-y-6 text-center">
           <div className="space-y-5">
             <p className="inline-flex rounded-full border border-[rgba(47,168,213,0.30)] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-primary) shadow-sm">
               Nepal&apos;s Premier Ophthalmic Equipment Supplier
             </p>
             <div className="space-y-5">
-              <h1 className="max-w-3xl text-[clamp(2.85rem,5.4vw,4.7rem)] leading-[0.98]">
+              <h1 className="mx-auto max-w-4xl text-[clamp(2.85rem,5.4vw,4.7rem)] leading-[0.98]">
                 Trusted{" "}
                 <span className="text-(--color-primary)">
                   Eye Care Instruments
                 </span>{" "}
                 for Clearer Outcomes
               </h1>
-              <p className="max-w-2xl text-[1.04rem] text-(--color-text-muted) lg:text-[1.08rem]">
+              <p className="mx-auto max-w-3xl text-[1.04rem] text-(--color-text-muted) lg:text-[1.08rem]">
                 Spriha International supplies hospitals and clinics across Nepal
                 with certified diagnostic, surgical, and therapeutic ophthalmic
                 equipment from world-renowned manufacturers.
@@ -269,14 +266,14 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button href="/products">Explore Products</Button>
             <Button href="/about" variant="outline">
               About Us
             </Button>
           </div>
 
-          <div className="grid gap-3 pt-1 sm:grid-cols-3">
+          <div className="grid w-full max-w-4xl gap-3 pt-1 sm:grid-cols-3">
             {stats.map((stat, index) => (
               <div
                 key={stat.value}
@@ -299,21 +296,6 @@ export function HeroSection() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* RIGHT */}
-        <div className="relative">
-          <div className="relative overflow-hidden rounded-[34px] border border-[rgba(220,232,240,0.95)] bg-(--color-surface) p-3 shadow-[0_26px_70px_-42px_rgba(11,79,138,0.28)] sm:p-4">
-            <div className="absolute inset-x-10 top-0 h-20 rounded-b-full bg-[rgba(47,168,213,0.08)] blur-xl" />
-            <div className="absolute inset-0 rounded-[34px] ring-1 ring-white/55 ring-inset" />
-            <Image
-              src={heroSectionImage}
-              alt="Eye care equipment"
-              priority
-              loading="eager"
-              className="relative z-10 w-full rounded-[28px] border border-[rgba(220,232,240,0.95)] bg-white object-cover shadow-[0_18px_40px_-28px_rgba(11,79,138,0.24)]"
-            />
           </div>
         </div>
       </div>
