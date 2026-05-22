@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-(--color-bg) text-(--color-text) antialiased">
+      <body className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

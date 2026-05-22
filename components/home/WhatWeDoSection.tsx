@@ -30,7 +30,7 @@ const expertise = [
 
 export function WhatWeDoSection() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-24 md:py-16">
       <div className="container-shell">
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

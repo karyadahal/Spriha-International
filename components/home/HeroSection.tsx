@@ -34,11 +34,11 @@ export function HeroSection() {
             </p>
             <div className="space-y-5">
               <h1 className="max-w-3xl text-[clamp(2.85rem,5.4vw,4.7rem)] leading-[0.98]">
-                Precision{" "}
+                Trusted{" "}
                 <span className="text-(--color-primary)">
-                  Eye Care Equipment
+                  Eye Care Instruments
                 </span>{" "}
-                for Modern Healthcare
+                for Clearer Outcomes
               </h1>
               <p className="max-w-2xl text-[1.04rem] text-(--color-text-muted) lg:text-[1.08rem]">
                 Spriha International supplies hospitals and clinics across Nepal
