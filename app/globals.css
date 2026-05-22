@@ -1,2 +1,90 @@
 @import "tailwindcss";
 
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f4f8fb;
+  --color-border: #dce8f0;
+  --color-primary: #0b4f8a;
+  --color-primary-hover: #083a67;
+  --color-accent: #2fa8d5;
+  --color-accent-light: #e8f5fb;
+  --color-text: #1a2a3a;
+  --color-text-muted: #5a7a90;
+  --color-white: #ffffff;
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Garamond, Georgia,
+    serif;
+  --font-body:
+    "Segoe UI", "Aptos", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background:
+      radial-gradient(circle at top, rgba(47, 168, 213, 0.08), transparent 32%),
+      var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 6vw, 4.8rem);
+    line-height: 1.02;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+  }
+
+  h3 {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background: rgba(47, 168, 213, 0.18);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .container-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-shell {
+      padding-inline: 3rem;
+    }
+  }
+}

@@ -1,7 +1,17 @@
+import { CTABanner } from "../components/home/CTABanner";
+import { FeaturedProducts } from "../components/home/FeaturedProducts";
+import { HeroSection } from "../components/home/HeroSection";
+import { WhatWeDoSection } from "../components/home/WhatWeDoSection";
+import { WhyChooseUs } from "../components/home/WhyChooseUs";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1>Hello</h1>
-    </div>
+    <>
+      <HeroSection />
+      <WhatWeDoSection />
+      <FeaturedProducts />
+      <WhyChooseUs />
+      <CTABanner />
+    </>
   );
 }
