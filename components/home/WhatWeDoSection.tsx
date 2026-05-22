@@ -29,7 +29,7 @@ export function WhatWeDoSection() {
         <div className="max-w-2xl space-y-4">
           <SectionLabel>Our Expertise</SectionLabel>
           <h2>Comprehensive Eye Care Solutions</h2>
-          <p className="text-[--color-text-muted]">
+          <p className="text-[var(--color-text-muted)]">
             We combine product access, practical consultation, and dependable
             support so clinics can build eye care systems with confidence.
           </p>
@@ -39,14 +39,14 @@ export function WhatWeDoSection() {
           {expertise.map(({ title, description, Icon }) => (
             <article
               key={title}
-              className="rounded-[28px] border border-[--color-border] bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+              className="rounded-[28px] border border-[var(--color-border)] bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[--color-accent-light] text-[--color-primary]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-accent-light)] text-[var(--color-primary)]">
                 <Icon className="h-6 w-6" />
               </div>
               <div className="mt-6 space-y-3">
                 <h3>{title}</h3>
-                <p className="text-sm text-[--color-text-muted]">{description}</p>
+                <p className="text-sm text-[var(--color-text-muted)]">{description}</p>
               </div>
             </article>
           ))}

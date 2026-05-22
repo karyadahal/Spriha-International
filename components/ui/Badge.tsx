@@ -7,7 +7,7 @@ type BadgeProps = {
 };
 
 const styles = {
-  category: "bg-[--color-accent-light] text-[--color-primary]",
+  category: "bg-[var(--color-accent-light)] text-[var(--color-primary)]",
   new: "bg-emerald-100 text-emerald-800",
   bestseller: "bg-amber-100 text-amber-800",
 };

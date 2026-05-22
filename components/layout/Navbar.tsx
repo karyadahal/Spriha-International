@@ -18,22 +18,22 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[--color-border] bg-white/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/90 backdrop-blur-sm">
       <div className="container-shell">
         <div className="flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3"
+            className="flex items-center gap-2"
             onClick={() => setIsOpen(false)}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[--color-accent-light] text-[--color-primary]">
-              <Eye className="h-5 w-5" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-accent-light)] text-[var(--color-primary)]">
+              <Eye className="h-[18px] w-[18px]" />
             </span>
-            <span className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-bold text-[--color-primary]">
+            <span className="flex items-baseline gap-1.5">
+              <span className="font-display text-[1.7rem] font-bold text-[var(--color-primary)]">
                 Spriha
               </span>
-              <span className="text-sm uppercase tracking-[0.2em] text-[--color-text-muted]">
+              <span className="text-xs uppercase tracking-[0.14em] text-[var(--color-text-muted)] sm:text-sm">
                 International
               </span>
             </span>
@@ -47,9 +47,9 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative pb-1 text-sm font-semibold tracking-wide text-[--color-text] transition hover:text-[--color-primary] ${
+                  className={`relative pb-1 text-sm font-semibold tracking-wide text-[var(--color-text)] transition hover:text-[var(--color-primary)] ${
                     isActive
-                      ? "text-[--color-primary] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-[--color-accent]"
+                      ? "text-[var(--color-primary)] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-[var(--color-accent)]"
                       : ""
                   }`}
                 >
@@ -64,7 +64,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[--color-border] text-[--color-primary] transition hover:bg-[--color-accent-light] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-primary)] transition hover:bg-[var(--color-accent-light)] md:hidden"
             onClick={() => setIsOpen((open) => !open)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
@@ -74,7 +74,7 @@ export function Navbar() {
         </div>
 
         {isOpen ? (
-          <nav className="flex flex-col gap-3 border-t border-[--color-border] py-4 md:hidden">
+          <nav className="flex flex-col gap-3 border-t border-[var(--color-border)] py-4 md:hidden">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -82,8 +82,8 @@ export function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm font-semibold transition ${
                   pathname === item.href
-                    ? "bg-[--color-accent-light] text-[--color-primary]"
-                    : "text-[--color-text] hover:bg-[--color-surface]"
+                    ? "bg-[var(--color-accent-light)] text-[var(--color-primary)]"
+                    : "text-[var(--color-text)] hover:bg-[var(--color-surface)]"
                 }`}
               >
                 {item.label}

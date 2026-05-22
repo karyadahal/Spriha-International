@@ -10,10 +10,11 @@ type ButtonProps = {
 
 const variantClasses = {
   primary:
-    "bg-[--color-primary] text-white shadow-sm hover:bg-[--color-primary-hover]",
+    "border border-[var(--color-border)] bg-[var(--color-accent-light)] text-[var(--color-primary)] shadow-sm hover:border-[var(--color-accent)] hover:bg-[rgba(47,168,213,0.18)]",
   outline:
-    "border border-[--color-primary]/20 bg-white text-[--color-primary] hover:bg-[--color-accent-light]",
-  ghost: "text-[--color-primary] hover:bg-[--color-accent-light]",
+    "border border-[rgba(11,79,138,0.18)] bg-white/80 text-[var(--color-primary)] hover:bg-[var(--color-accent-light)]",
+  ghost:
+    "text-[var(--color-primary)] hover:bg-[var(--color-accent-light)]",
 };
 
 const baseClasses =

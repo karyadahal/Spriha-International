@@ -18,7 +18,7 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
         : undefined;
 
   return (
-    <article className="group relative overflow-hidden rounded-[28px] border border-[--color-border] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+    <article className="group relative overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={product.imageUrl}
@@ -41,11 +41,11 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
         <Badge>{categoryName}</Badge>
         <div className="space-y-2">
           <h3>{product.name}</h3>
-          <p className="text-sm text-[--color-text-muted]">{product.tagline}</p>
+          <p className="text-sm text-[var(--color-text-muted)]">{product.tagline}</p>
         </div>
         <Link
           href={`/products/${product.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[--color-primary] transition hover:text-[--color-primary-hover]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] transition hover:text-[var(--color-primary-hover)]"
         >
           View Details
           <ArrowUpRight className="h-4 w-4" />
