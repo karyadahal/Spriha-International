@@ -249,7 +249,7 @@ export function HeroSection() {
         {/* LEFT */}
         <div className="space-y-7">
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,168,213,0.28)] bg-gradient-to-r from-[#eaf5fb] to-white px-4 py-2 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,168,213,0.28)] bg-linear-to-r from-[#eaf5fb] to-white px-4 py-2 shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-(--color-accent)" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-(--color-primary)">
               Nepal&apos;s Premier Ophthalmic Equipment Supplier
@@ -257,7 +257,7 @@ export function HeroSection() {
           </div>
 
           <div className="space-y-5">
-            <h1 className="text-[clamp(2.6rem,5vw,4.2rem)] leading-[1.0]">
+            <h1 className="text-[clamp(2.6rem,5vw,4.2rem)] leading-none">
               Trusted{" "}
               <span className="text-(--color-primary)">
                 Eye Care Instruments
@@ -310,17 +310,17 @@ export function HeroSection() {
           {/* Glow ring behind card */}
           <div className="absolute -inset-4 -z-10 rounded-[44px] bg-[rgba(47,168,213,0.08)] blur-2xl" />
 
-          <div className="relative overflow-hidden rounded-[32px] border border-[rgba(220,232,240,0.90)] bg-(--color-surface) p-3 shadow-[0_32px_80px_-32px_rgba(11,79,138,0.30)]">
+          <div className="relative overflow-hidden rounded-4xl border border-[rgba(220,232,240,0.90)] bg-(--color-surface) p-3 shadow-[0_32px_80px_-32px_rgba(11,79,138,0.30)]">
             {/* Inner top shine */}
             <div className="absolute inset-x-8 top-0 h-16 rounded-b-full bg-[rgba(47,168,213,0.10)] blur-xl" />
-            <div className="absolute inset-0 rounded-[32px] ring-1 ring-white/60 ring-inset" />
+            <div className="absolute inset-0 rounded-4xl ring-1 ring-white/60 ring-inset" />
 
             <Image
               src={heroSectionImage}
               alt="Eye care equipment"
               priority
               loading="eager"
-              className="relative z-10 w-full rounded-[24px] border border-[rgba(220,232,240,0.80)] object-cover shadow-[0_12px_32px_-16px_rgba(11,79,138,0.20)]"
+              className="relative z-10 w-full rounded-3xl border border-[rgba(220,232,240,0.80)] object-cover shadow-[0_12px_32px_-16px_rgba(11,79,138,0.20)]"
             />
 
             {/* Floating badge on image — "ISO Certified" */}
