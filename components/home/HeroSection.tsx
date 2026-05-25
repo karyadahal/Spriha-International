@@ -252,7 +252,7 @@ export function HeroSection() {
           <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,168,213,0.28)] bg-linear-to-r from-[#eaf5fb] to-white px-4 py-2 shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-(--color-accent)" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-(--color-primary)">
-              Nepal&apos;s Premier Ophthalmic Equipment Supplier
+              Premier Ophthalmic Equipment Supplier
             </span>
           </div>
 
@@ -279,7 +279,7 @@ export function HeroSection() {
           </div>
 
           {/* Stat cards */}
-          <div className="grid grid-cols-3 gap-3 pt-1">
+          <div className="grid gap-3 pt-1 sm:grid-cols-3">
             {stats.map((stat, index) => (
               <div
                 key={stat.value}
