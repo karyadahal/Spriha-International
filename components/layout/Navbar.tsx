@@ -23,7 +23,7 @@ export function Navbar() {
         <div className="flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 outline-none"
             onClick={() => setIsOpen(false)}
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-(--color-accent-light) text-(--color-primary)">
